@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soothing - Music Player </title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h1>Soothing</h1>
+            </div>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li class="nav-item active" data-view="home">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </li>
+                    <li class="nav-item" data-view="search">
+                        <i class="fas fa-search"></i>
+                        <span>Search</span>
+                    </li>
+                    <li class="nav-item" data-view="genres">
+                        <i class="fas fa-music"></i>
+                        <span>Genres</span>
+                    </li>
+                    <li class="nav-item" data-view="playlists">
+                        <i class="fas fa-list"></i>
+                        <span>Playlists</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="library-section">
+                <div class="library-header">
+                    <h3>Music Library</h3>
+                    <div class="music-stats">
+                        <p><span id="trackCount">0</span> tracks available</p>
+                        <p>Powered by <strong>Jamendo</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="user-section">
+                <div class="connection-status">
+                    <div class="status-indicator" id="connectionStatus">
+                        <i class="fas fa-circle"></i>
+                        <span>Connecting to Jamendo...</span>
+                    </div>
+                </div>
+                
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span>Music Lover</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="nav-buttons">
+                    <button class="nav-btn" id="backBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="nav-btn" id="forwardBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search free music ">
+                        <div class="search-loading" id="searchLoading" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="user-menu">
+                    <button class="menu-btn" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Home View -->
+                <div class="view-container" id="homeView">
+                    <!-- Featured Section -->
+                    <section class="section">
+                        <div class="section-header">
+                            <h2>Featured Tracks</h2>
+                            <button class="view-all-btn" id="loadFeaturedBtn">Load More</button>
+                        </div>
+                        <div class="music-grid" id="featuredTracks">
+                            <div class="loading-placeholder">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading featured tracks...</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Popular Section -->
+                    <section class="section">
+                        <div class="section-header">
+                            <h2>Popular This Week</h2>
+                            <button class="view-all-btn" id="loadPopularBtn">Load More</button>
+                        </div>
+                        <div class="music-grid" id="popularTracks">
+                            <div class="loading-placeholder">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading popular tracks...</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Search View -->
+                <div class="view-container" id="searchView" style="display: none;">
+                    <section class="section">
+                        <div class="section-header">
+                            <h2>Search Results</h2>
+                            <div class="search-filters">
+                                <select id="genreFilter">
+                                    <option value="">All Genres</option>
+                                    <option value="rock">Rock</option>
+                                    <option value="electronic">Electronic</option>
+                                    <option value="jazz">Jazz</option>
+                                    <option value="classical">Classical</option>
+                                    <option value="pop">Pop</option>
+                                    <option value="ambient">Ambient</option>
+                                </select>
+                                <select id="moodFilter">
+                                    <option value="">All Moods</option>
+                                    <option value="happy">Happy</option>
+                                    <option value="sad">Sad</option>
+                                    <option value="energetic">Energetic</option>
+                                    <option value="calm">Calm</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="music-grid" id="searchResults">
+                            <div class="empty-state">
+                                <i class="fas fa-search"></i>
+                                <h3>Search for music</h3>
+                                <p>Discover thousands of free tracks from independent artists</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Genres View -->
+                <div class="view-container" id="genresView" style="display: none;">
+                    <section class="section">
+                        <div class="section-header">
+                            <h2>Browse by Genre</h2>
+                        </div>
+                        <div class="genre-grid" id="genreGrid">
+                            <!-- Genre cards will be populated by JavaScript -->
+                        </div>
+                        <div class="music-grid" id="genreResults" style="display: none;">
+                            <!-- Genre-specific tracks will appear here -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Playlists View -->
+                <div class="view-container" id="playlistsView" style="display: none;">
+                    <section class="section">
+                        <div class="section-header">
+                            <h2>My Playlists</h2>
+                            <button class="create-playlist-btn" id="createPlaylistBtn">
+                                <i class="fas fa-plus"></i>
+                                Create Playlist
+                            </button>
+                        </div>
+                        <div class="playlists-container" id="playlistsContainer">
+                            <div class="empty-state">
+                                <i class="fas fa-list"></i>
+                                <h3>No playlists yet</h3>
+                                <p>Create your first playlist to organize your favorite tracks</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- Now Playing Bar -->
+        <footer class="now-playing-bar">
+            <div class="track-info">
+                <div class="track-image">
+                    <img id="currentTrackImage" src="" alt="Track Cover" style="display: none;">
+                    <div class="placeholder-track-image" id="placeholderImage">
+                        <i class="fas fa-music"></i>
+                    </div>
+                </div>
+                <div class="track-details">
+                    <div class="track-name" id="currentTrackName">No track selected</div>
+                    <div class="track-artist" id="currentTrackArtist">Choose a song to start listening</div>
+                </div>
+                <button class="like-btn" id="likeCurrentBtn">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="player-controls">
+                <div class="control-buttons">
+                    <button class="control-btn" id="shuffleBtn">
+                        <i class="fas fa-random"></i>
+                    </button>
+                    <button class="control-btn" id="prevBtn">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="control-btn play-btn" id="playPauseBtn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="control-btn" id="nextBtn">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button class="control-btn" id="repeatBtn">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+                
+                <div class="progress-container">
+                    <span class="time-display" id="currentTime">0:00</span>
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-fill" id="progressFill"></div>
+                        <input type="range" class="progress-slider" id="progressSlider" min="0" max="100" value="0">
+                    </div>
+                    <span class="time-display" id="totalTime">0:00</span>
+                </div>
+            </div>
+
+            <div class="volume-controls">
+                <div class="volume-container">
+                    <button class="control-btn" id="muteBtn">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+                </div>
+            </div>
+        </footer>
+
+        <!-- Audio Element -->
+        <audio id="audioPlayer" preload="metadata" crossorigin="anonymous"></audio>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-spinner">
+                <i class="fas fa-leaf fa-spin"></i>
+                <p>Loading your music experience...</p>
+                <small>Connecting...</small>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
