@@ -19,7 +19,7 @@ A beautiful, modern web-based music player with unlimited free music powered by 
 
 ## 🚀 Live Demo
 
-**[🎵 Try Soothing Music Player](https://your-site-name.netlify.app)**
+**[🎵 Try Soothing Music Player](https://soothing.netlify.app/)**
 
 ## 🛠️ Technologies Used
 
